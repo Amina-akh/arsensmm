@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #050608;
+  --fg: #f4f4f5;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-heading);
+  --font-price: var(--font-space);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-heading), var(--font-manrope), system-ui, sans-serif;
+}
+
+.font-price {
+  font-family: var(--font-space), var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.font-hero {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  letter-spacing: -0.03em;
+  font-feature-settings: "kern" 1;
+}
+
+.hero-headline {
+  text-shadow:
+    0 0 42px rgba(56, 189, 248, 0.18),
+    0 0 80px rgba(59, 130, 246, 0.1);
+}
+
+.case-stat-value {
+  font-family: var(--font-space), var(--font-manrope), system-ui, sans-serif;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  background: linear-gradient(135deg, #f4f4f5 0%, #a5f3fc 45%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 20px rgba(34, 211, 238, 0.15));
+}
+
+.case-stat-value-muted {
+  font-family: var(--font-space), var(--font-manrope), system-ui, sans-serif;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  color: rgba(244, 244, 245, 0.88);
+}
+
+/* Карточки: без смещения и 3D, только едва заметная подсветка */
+.luxury-surface {
+  border-radius: 1.5rem;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 22px 48px -28px rgba(0, 0, 0, 0.82);
+  transform: none;
+  transition:
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .luxury-surface:hover,
+  .luxury-surface:focus-within {
+    border-color: rgba(56, 189, 248, 0.22);
+    box-shadow:
+      0 0 0 1px rgba(56, 189, 248, 0.1),
+      0 0 28px -16px rgba(56, 189, 248, 0.14),
+      0 22px 48px -28px rgba(0, 0, 0, 0.85);
+  }
+}
+
+.luxury-surface:active {
+  transform: none;
+}
+
+/* 3D-иконки тарифов */
+.premium-icon-3d {
+  --ix: 0deg;
+  --iy: 0deg;
+  --gz: 50%;
+  --gw: 50%;
+}
+
+.premium-icon-3d::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 1rem;
+  background: radial-gradient(
+    circle at var(--gz) var(--gw),
+    rgba(56, 189, 248, 0.45),
+    transparent 58%
+  );
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.premium-icon-3d:hover::before,
+.premium-icon-3d:focus-within::before,
+.premium-icon-3d:active::before {
+  opacity: 1;
+}
+
+.premium-icon-3d .premium-icon-3d__face {
+  position: relative;
+  z-index: 1;
+  transform: perspective(520px) rotateX(var(--ix)) rotateY(var(--iy)) scale(1.04);
+  transition: transform 0.1s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .premium-icon-3d .premium-icon-3d__face {
+    transform: none;
+  }
+}
+
+.glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0.015) 100%
+  );
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.glass-strong {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+}
